@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SamayDost — World Clock &amp; Meeting Planner | Duniya ka time, ek nazar mein</title>
+<meta name="description" content="SamayDost is a premium world clock and meeting planner: live analog + digital clocks for cities worldwide, a 24-hour time scrubber, timezone converter and a best-meeting-time finder. Real timezone data from your browser.">
+<meta property="og:title" content="SamayDost — World Clock &amp; Meeting Planner">
+<meta property="og:description" content="Duniya ka time, ek nazar mein — live world clocks, time scrubber aur sabke liye best meeting time.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%230f5e5c'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23f6f1e7'/%3E%3Cpath d='M50 28v22l16 10' stroke='%231c2420' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="SamayDost home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#0f5e5c"/><circle cx="50" cy="50" r="36" fill="#f6f1e7"/><path d="M50 28v22l16 10" stroke="#1c2420" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="5" fill="#e8a33d"/></svg>
+    </span>
+    <span>Samay<em>Dost</em></span>
+  </a>
+  <div class="top-actions">
+    <button id="formatBtn" class="chip-btn" type="button" aria-pressed="false">24-hour</button>
+    <button id="copyBtn" class="chip-btn solid" type="button">Summary copy karo</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="kicker">🌍 World clock · Meeting planner</p>
+    <h1>Duniya ka time,<br><span class="accent">ek nazar mein.</span></h1>
+    <p class="lede">Client London mein, dost Dubai mein, team New York mein — sabki ghadi yahan live chalti hai. Time ghumao, meeting ka best slot dhundo, aur galat time pe call karne ki tension khatam.</p>
+
+    <div class="local-card">
+      <div>
+        <p class="local-label"><span id="liveDot" class="live-dot" aria-hidden="true"></span><span id="modeLabel">Tumhara time · live</span></p>
+        <p class="local-time" id="localTime">--:--:--</p>
+        <p class="local-date" id="localDate">—</p>
+      </div>
+      <div class="local-meta">
+        <span id="localZone">—</span>
+        <span id="localOffset">—</span>
+      </div>
+    </div>
+
+    <div class="stats" role="list" aria-label="Summary">
+      <div class="stat reveal" role="listitem"><b id="statCities" data-count="0">0</b><span>sheher track ho rahe</span></div>
+      <div class="stat reveal" role="listitem"><b id="statDay" data-count="0">0</b><span>jagah abhi din hai</span></div>
+      <div class="stat reveal" role="listitem"><b id="statNight" data-count="0">0</b><span>jagah abhi raat hai</span></div>
+      <div class="stat reveal" role="listitem"><b id="statAhead" class="stat-text">—</b><span>sabse aage wala sheher</span></div>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="scrubTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="scrubTitle">⏩ Time ghumao</h2>
+        <p>Slider ghumao aur dekho us waqt duniya bhar mein kya time hoga.</p>
+      </div>
+      <button id="liveBtn" class="chip-btn solid" type="button" hidden>● Live pe wapas</button>
+    </div>
+    <div class="scrub-row">
+      <span class="scrub-end">12 AM</span>
+      <input id="scrubber" type="range" min="0" max="1439" step="15" value="720" aria-label="Din ka time chuno (preview)">
+      <span class="scrub-end">11:45 PM</span>
+    </div>
+    <p class="scrub-readout" id="scrubReadout">Slider chhuo — saari ghadiyaan usi pal pe chali jayengi.</p>
+    <div class="quick-row" role="group" aria-label="Quick time">
+      <button class="quick" type="button" data-min="540">Subah 9</button>
+      <button class="quick" type="button" data-min="780">Dopahar 1</button>
+      <button class="quick" type="button" data-min="1080">Shaam 6</button>
+      <button class="quick" type="button" data-min="1260">Raat 9</button>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="citiesTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="citiesTitle">🕰️ Tumhare sheher</h2>
+        <p>★ pin karo upar rakhne ke liye, × hatao. List tumhare browser mein save rehti hai.</p>
+      </div>
+      <label class="sort-label">Sort
+        <select id="sortSel" aria-label="Sheher sort karo">
+          <option value="mine">Meri order</option>
+          <option value="time">Time ke hisaab se</option>
+          <option value="name">Naam ke hisaab se</option>
+        </select>
+      </label>
+    </div>
+
+    <form id="addForm" class="add-row">
+      <label class="sr-only" for="cityInput">Sheher ka naam likho</label>
+      <input id="cityInput" list="cityList" placeholder="Sheher likho — jaise Paris, Tokyo, Toronto…" autocomplete="off">
+      <datalist id="cityList"></datalist>
+      <button class="chip-btn solid big" type="submit">+ Sheher jodo</button>
+    </form>
+    <p class="hint" id="addHint">25 sheher available hain — naam likhna shuru karo, suggestions aa jayenge.</p>
+
+    <div id="cityGrid" class="city-grid"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p class="empty-emoji" aria-hidden="true">🕳️</p>
+      <h3>Koi sheher nahi bacha</h3>
+      <p>Upar se ek sheher jodo, ghadi phir se chal padegi.</p>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="meetTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="meetTitle">🤝 Meeting planner</h2>
+        <p>Ek time chuno, dekho har sheher mein woh kaisa padega — kaam ka time, chalega, ya aadhi raat.</p>
+      </div>
+    </div>
+    <div class="meet-controls">
+      <label>Meeting ka time
+        <input id="meetInput" type="datetime-local">
+      </label>
+      <label>Yeh time kis sheher ka hai?
+        <select id="meetZone"></select>
+      </label>
+      <button id="bestBtn" class="chip-btn solid big" type="button">✨ Sabke liye best time dhundo</button>
+    </div>
+    <div id="bestResults" class="best-results" hidden></div>
+    <ul id="meetList" class="meet-list"></ul>
+    <p class="hint">🟢 Kaam ka time (9 AM – 6 PM) · 🟡 Chalega (7–9 AM / 6–9 PM) · 🔴 Mushkil (raat). Daylight saving bhi browser ke real timezone data se handle hota hai.</p>
+  </section>
+
+  <footer class="foot reveal">
+    <p>SamayDost · Timezone data tumhare browser ke built-in IANA database se aata hai — koi server, koi fake live-data claim nahi. Sheher list sirf isi browser mein save hoti hai.</p>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
