@@ -1,4 +1,4 @@
-# SamayDost — World Clock & Meeting Planner
+# WorldTime — World Clock & Meeting Planner
 
 “Duniya ka time, ek nazar mein.” A premium, mobile-first world clock built with plain HTML/CSS/vanilla JS.
 

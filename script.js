@@ -419,7 +419,7 @@
   /* ---------- copy summary ---------- */
   $("copyBtn").addEventListener("click", function () {
     var date = now();
-    var lines = ["🌍 SamayDost — duniya ka time" + (previewDate ? " (preview)" : "")];
+    var lines = ["🌍 WorldTime — duniya ka time" + (previewDate ? " (preview)" : "")];
     state.selected.forEach(function (id) {
       var city = byId[id], p = partsIn(date, city.tz);
       lines.push("• " + city.name + ": " + fmtTime(p, false) + " (" + fmtDate(p) + ", " + phaseOf(p.hour).label + ")");
