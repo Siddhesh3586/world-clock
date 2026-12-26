@@ -8,18 +8,15 @@
 <meta property="og:title" content="WorldTime — World Clock &amp; Meeting Planner">
 <meta property="og:description" content="Duniya ka time, ek nazar mein — live world clocks, time scrubber aur sabke liye best meeting time.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%230f5e5c'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23f6f1e7'/%3E%3Cpath d='M50 28v22l16 10' stroke='%231c2420' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%230b0f1e'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23161e38'/%3E%3Cpath d='M50 28v22l16 10' stroke='%23eef1f8' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23ffb02e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
 
 <header class="topbar">
   <a class="brand" href="#" aria-label="WorldTime home">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#0f5e5c"/><circle cx="50" cy="50" r="36" fill="#f6f1e7"/><path d="M50 28v22l16 10" stroke="#1c2420" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="5" fill="#e8a33d"/></svg>
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#0b0f1e"/><circle cx="50" cy="50" r="36" fill="#161e38"/><path d="M50 28v22l16 10" stroke="#eef1f8" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="5" fill="#ffb02e"/></svg>
     </span>
     <span>World<em>Time</em></span>
   </a>
@@ -34,6 +31,8 @@
     <p class="kicker">🌍 World clock · Meeting planner</p>
     <h1>Duniya ka time,<br><span class="accent">ek nazar mein.</span></h1>
     <p class="lede">Client London mein, dost Dubai mein, team New York mein — sabki ghadi yahan live chalti hai. Time ghumao, meeting ka best slot dhundo, aur galat time pe call karne ki tension khatam.</p>
+
+    <div class="terminator" aria-hidden="true"></div>
 
     <div class="local-card">
       <div>
@@ -100,6 +99,7 @@
     </form>
     <p class="hint" id="addHint">25 sheher available hain — naam likhna shuru karo, suggestions aa jayenge.</p>
 
+    <div class="board-cols" aria-hidden="true"><span>City</span><span>Local time</span><span>Status</span></div>
     <div id="cityGrid" class="city-grid"></div>
     <div id="emptyState" class="empty" hidden>
       <p class="empty-emoji" aria-hidden="true">🕳️</p>
